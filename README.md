@@ -2,12 +2,11 @@
 
 LaunchDarkly feature flags over the shell, built for AI agents.
 It follows the [AXI](https://github.com/kunchenguid/axi) standard: TOON output, small default schemas, definitive empty states, idempotent toggles, and structured errors on stdout.
-It wraps the official LaunchDarkly CLI, `ldcli`, so auth and API coverage come from LaunchDarkly itself.
+It wraps the official LaunchDarkly CLI, `ldcli`, and falls back to LaunchDarkly's hosted MCP server when the CLI has no token.
 
 ## Install
 
 ```sh
-brew tap launchdarkly/homebrew-tap && brew install ldcli
 npm install -g ld-axi
 ld-axi login
 ld-axi use --project <key> --env <key>
@@ -27,9 +26,18 @@ ld-axi use --project <key> --env <key>
 | `ld-axi create --key <key> --name "<name>"` | Create a boolean flag, no-op if it exists |
 | `ld-axi segments --env <key>` | List segments |
 | `ld-axi use --project <key> --env <key>` | Set the default project and env |
-| `ld-axi login` | Log in through the browser, once |
+| `ld-axi login [--cli]` | Sign in through the browser, once |
+| `ld-axi logout` | Forget the hosted MCP sign-in |
 
 Every command takes `--project` and `--env`, and `--help` for its own reference.
+
+## Backends
+
+ld-axi uses `ldcli` when it has an access token.
+Otherwise it falls back to LaunchDarkly's hosted MCP server, signed in with OAuth through `ld-axi login`.
+The MCP route works for accounts that cannot create personal access tokens.
+Force one with `--backend cli` or `--backend mcp`; the home view shows which one is active.
+The sign-in and defaults live in `~/.config/ld-axi/`.
 
 ## Exit codes
 

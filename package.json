@@ -1,16 +1,40 @@
 {
   "name": "ld-axi",
   "version": "0.1.0",
-  "description": "LaunchDarkly feature flags over the shell - AXI-standard agent-facing CLI wrapping ldcli, with TOON output.",
+  "description": "LaunchDarkly feature flags over the shell - AXI-standard agent-facing CLI over ldcli or the hosted LaunchDarkly MCP, with TOON output.",
   "type": "module",
-  "bin": { "ld-axi": "bin/ld-axi.mjs" },
-  "files": ["bin", "skills", "README.md"],
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "@toon-format/toon": "^4.4.0" },
-  "keywords": ["axi", "agent", "cli", "launchdarkly", "feature-flags", "ldcli", "toon"],
+  "bin": {
+    "ld-axi": "bin/ld-axi.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@toon-format/toon": "^4.4.0"
+  },
+  "keywords": [
+    "axi",
+    "agent",
+    "cli",
+    "launchdarkly",
+    "feature-flags",
+    "ldcli",
+    "toon"
+  ],
   "author": "Dheeraj Sampath",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/atz-dsampath/ld-axi.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atz-dsampath/ld-axi.git"
+  },
   "homepage": "https://github.com/atz-dsampath/ld-axi#readme"
 }
